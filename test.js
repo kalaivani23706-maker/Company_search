@@ -1,0 +1,12 @@
+const assert = require('assert'), fs = require('fs');
+const { search, parseCSV } = require('./search.js');
+const data = parseCSV(fs.readFileSync('companies.csv', 'utf8'));
+const top = q => search(data, q)[0]?.company;
+assert.match(top('Kaveria Tradng').name, /Kaveriya Trading/);
+assert.match(top('bluepeak tradign pvt ltd').name, /Bluepeak Trading/);
+assert.match(top('Everline Foods').old_name, /Everline Foods/);
+assert.equal(top('U63241UP2023PTC100000').company_number, 'U63241UP2023PTC100000');
+assert.equal(top('u63241 up2023').company_number, 'U63241UP2023PTC100000');
+assert.equal(search(data, 'qqqqzzzz').length, 0);
+assert.equal(search(data, '   ').length, 0);
+console.log('All search checks passed');
